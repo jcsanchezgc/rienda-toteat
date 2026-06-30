@@ -1,0 +1,18 @@
+{
+  "fromDate": "2026-05-27",
+  "toDate": "2026-06-26",
+  "duration": 30,
+  "generatedAt": "2026-06-26T22:24:12.848Z",
+  "compPeriods": {
+    "prev": {
+      "from": "2026-04-27",
+      "to": "2026-05-27",
+      "label": "Período anterior"
+    },
+    "month": {
+      "from": "2026-04-27",
+      "to": "2026-05-26",
+      "label": "Mes anterior"
+    }
+  }
+}

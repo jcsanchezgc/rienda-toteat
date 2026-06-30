@@ -1,0 +1,32 @@
+# Credenciales y sesión — NUNCA subir
+session_state.json
+chrome_profile/
+
+# Dependencias npm
+node_modules/
+
+# Caché y datos generados
+cache/
+logs/
+*.log
+server_state.json
+
+# Archivos de datos grandes (se regeneran con el scraper)
+api_calls.json
+api_calls.txt
+api_details.json
+rienda_reporte.txt
+
+# Directorios de desarrollo y experimentos
+data/
+data_rienda/
+data_v3/
+screenshots/
+screenshots_rienda/
+screenshots_v3/
+output/
+reporte/
+
+# Archivos de sistema
+Thumbs.db
+.DS_Store

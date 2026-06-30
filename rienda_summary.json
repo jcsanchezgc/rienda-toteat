@@ -1,0 +1,55 @@
+{
+  "timestamp": "2026-06-26T22:22:38.436Z",
+  "fromDate": "2026-05-27",
+  "toDate": "2026-06-26",
+  "modules": [
+    {
+      "module": "resumen_ventas",
+      "textChars": 1215,
+      "newCharts": 13,
+      "hasTarget": true
+    },
+    {
+      "module": "venta_historica",
+      "textChars": 1025,
+      "newCharts": 13,
+      "hasTarget": true
+    },
+    {
+      "module": "venta_por_categoria",
+      "textChars": 1027,
+      "newCharts": 8,
+      "hasTarget": true
+    },
+    {
+      "module": "venta_por_productos",
+      "textChars": 969,
+      "newCharts": 11,
+      "hasTarget": true
+    },
+    {
+      "module": "venta_por_extras",
+      "textChars": 14102,
+      "newCharts": 23,
+      "hasTarget": true
+    },
+    {
+      "module": "turnos_sectores",
+      "textChars": 14102,
+      "newCharts": 9,
+      "hasTarget": true
+    },
+    {
+      "module": "delivery",
+      "textChars": 14102,
+      "newCharts": 0,
+      "hasTarget": true
+    },
+    {
+      "module": "app_totem",
+      "textChars": 14102,
+      "newCharts": 0,
+      "hasTarget": true
+    }
+  ]
+}

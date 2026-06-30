@@ -1,0 +1,16 @@
+{
+  "prev": {
+    "label": "Período anterior",
+    "fromDate": "2026-04-27",
+    "toDate": "2026-05-27",
+    "data": null,
+    "status": "empty"
+  },
+  "month": {
+    "label": "Mes anterior",
+    "fromDate": "2026-04-27",
+    "toDate": "2026-05-26",
+    "data": null,
+    "status": "empty"
+  }
+}

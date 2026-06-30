@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-04-17T21:51:57.919Z",
+  "restaurant": "Rienda Suelta MUT",
+  "routeFilterInstalled": true,
+  "sessionReused": true,
+  "modules": [
+    {
+      "module": "resumen_ventas",
+      "textChars": 1291,
+      "tableChars": 0,
+      "restaurant": "✗ República Gaucha"
+    },
+    {
+      "module": "venta_historica",
+      "textChars": 1120,
+      "tableChars": 0,
+      "restaurant": "✗ República Gaucha"
+    },
+    {
+      "module": "venta_por_categoria",
+      "textChars": 1192,
+      "tableChars": 0,
+      "restaurant": "✗ República Gaucha"
+    },
+    {
+      "module": "venta_por_productos",
+      "textChars": 1027,
+      "tableChars": 0,
+      "restaurant": "✗ República Gaucha"
+    },
+    {
+      "module": "venta_por_extras",
+      "textChars": 11072,
+      "tableChars": 10122,
+      "restaurant": "✗ República Gaucha"
+    },
+    {
+      "module": "turnos_sectores",
+      "textChars": 1429,
+      "tableChars": 10046,
+      "restaurant": "✗ República Gaucha"
+    },
+    {
+      "module": "delivery",
+      "textChars": 3961,
+      "tableChars": 12902,
+      "restaurant": "✗ República Gaucha"
+    },
+    {
+      "module": "app_totem",
+      "textChars": 998,
+      "tableChars": 12566,
+      "restaurant": "✗ República Gaucha"
+    }
+  ]
+}

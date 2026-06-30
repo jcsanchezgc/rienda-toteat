@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rienda Suelta MUT — Dashboard 26-06-2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#f8fafc;color:#1e293b;min-height:100vh}
+.app{display:flex;min-height:100vh}
+
+/* ── Sidebar ── */
+.sidebar{width:200px;background:#0f2744;flex-shrink:0;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sb-logo{padding:22px 20px 16px;border-bottom:1px solid #1a3558}
+.sb-logo h2{font-size:15px;font-weight:700;color:#fff;line-height:1.2;letter-spacing:-.3px}
+.sb-logo span{font-size:11px;color:#4a6280;display:block;margin-top:3px}
+.sb-nav{padding:8px 0;flex:1}
+.sb-section{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#2d4a66;padding:14px 20px 5px;font-weight:600}
+.nav-item{display:flex;align-items:center;gap:8px;padding:9px 20px;font-size:13px;color:#7a9bb5;text-decoration:none;transition:background .12s,color .12s}
+.nav-item:hover{background:#1a3558;color:#e2e8f0}
+.nav-item.active{background:#1e3a5f;color:#fff;font-weight:600}
+.nav-item .ni{font-size:13px;flex-shrink:0;opacity:.8}
+.sb-footer{padding:14px 20px;font-size:11px;color:#2d4a66;border-top:1px solid #1a3558;line-height:1.7}
+
+/* ── Content ── */
+.content{flex:1;padding:28px 32px;min-width:0;overflow-x:hidden}
+
+/* ── Page header ── */
+.page-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;flex-wrap:wrap;gap:14px}
+.ph-left h1{font-size:22px;font-weight:600;color:#0f172a;letter-spacing:-.3px}
+.ph-left .ph-sub{font-size:13px;color:#64748b;margin-top:3px}
+.ph-left .sparkline-wrap{margin-top:10px;display:flex;align-items:center;gap:8px}
+.ph-left .sparkline-legend{font-size:10px;color:#94a3b8}
+.ph-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border-radius:6px;padding:7px 14px;font-size:12px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid;line-height:1}
+.btn-green{border-color:#16a34a;color:#16a34a;background:#fff}
+.btn-red{border-color:#dc2626;color:#dc2626;background:#fff}
+.btn-ghost{border-color:#e2e8f0;color:#64748b;background:#fff}
+.btn:hover{filter:brightness(.95)}
+
+/* ── Section titles ── */
+section{margin-bottom:28px}
+.section-title{font-size:11px;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #e2e8f0}
+
+/* ── Insights ── */
+.insights{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.insight-pill{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:9px 14px;font-size:12.5px;color:#475569;display:flex;align-items:center;gap:9px;box-shadow:0 1px 2px rgba(0,0,0,.04);flex:1;min-width:230px}
+.insight-pill .ii{font-size:14px;flex-shrink:0}
+
+/* ── KPI cards ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+@media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.kpi-grid{grid-template-columns:1fr}}
+.kpi-card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.kpi-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;margin-bottom:14px;flex-shrink:0}
+.kpi-icon.blue{background:#eff6ff;color:#3b82f6}
+.kpi-icon.green{background:#f0fdf4;color:#16a34a}
+.kpi-icon.teal{background:#f0fdfa;color:#14b8a6}
+.kpi-icon.purple{background:#faf5ff;color:#8b5cf6}
+.kpi-icon.amber{background:#fffbeb;color:#d97706}
+.kpi-icon.rose{background:#fff1f2;color:#e11d48}
+.kpi-icon.slate{background:#f8fafc;color:#64748b}
+.kpi-icon.indigo{background:#eef2ff;color:#6366f1}
+.kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#64748b;margin-bottom:8px;font-weight:600}
+.kpi-value{font-size:28px;font-weight:700;color:#0f172a;line-height:1;margin-bottom:6px}
+.kpi-sub{font-size:12px;color:#94a3b8}
+.kpi-comp{margin-top:10px;padding-top:10px;border-top:1px solid #f1f5f9;display:flex;flex-direction:column;gap:4px}
+.kpi-comp-row{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#94a3b8}
+.comp-val{font-weight:600;display:flex;align-items:center;gap:3px}
+.up{color:#16a34a}.dn{color:#ef4444}.flat{color:#94a3b8}
+.pos{color:#16a34a}.neg{color:#ef4444}.dim{color:#94a3b8}
+
+/* ── Two-col layout ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.two-col{grid-template-columns:1fr}}
+
+/* ── Card ── */
+.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card h3{font-size:13px;font-weight:600;color:#1e293b;margin-bottom:14px}
+
+/* ── Detail rows ── */
+.detail-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:13px}
+.detail-row:last-child{border-bottom:none}
+.detail-row .lbl{color:#64748b}
+.detail-row .val{font-weight:600;color:#0f172a}
+
+/* ── Tables ── */
+.table-wrap{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{background:#0f2744;color:#fff;padding:10px 14px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;text-align:left}
+thead th.num{text-align:right}
+tbody td{padding:9px 14px;border-bottom:1px solid #f1f5f9;color:#1e293b}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#f8fafc}
+.num{text-align:right;font-weight:600}
+.best-row td{background:#f0fdf4}
+.best-row td:first-child{border-left:3px solid #22c55e;padding-left:11px}
+.worst-row td{background:#fffbeb}
+.worst-row td:first-child{border-left:3px solid #f59e0b;padding-left:11px}
+.table-footer{padding:10px 14px;font-size:11px;color:#94a3b8;border-top:1px solid #f1f5f9}
+
+/* ── Bar charts ── */
+.bar-chart{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:flex;align-items:center;gap:10px;font-size:12.5px}
+.bar-row .blbl{width:170px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+.bar-row .bval{width:96px;text-align:right;font-weight:600;color:#0f172a;flex-shrink:0}
+.bar-track{flex:1;background:#f1f5f9;border-radius:4px;height:8px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px}
+.bar-fill.green{background:#22c55e}
+.bar-fill.blue{background:#3b82f6}
+.bar-fill.purple{background:#8b5cf6}
+.bar-fill.amber{background:#f59e0b}
+.bar-fill.cyan{background:#06b6d4}
+.bar-fill.teal{background:#14b8a6}
+.bar-fill.rose{background:#f43f5e}
+.bar-fill.slate{background:#94a3b8}
+.bar-fill.indigo{background:#6366f1}
+
+/* ── Hist rows ── */
+.hist-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:13px}
+.hist-row:last-child{border-bottom:none}
+.hist-period{width:180px;color:#64748b;flex-shrink:0}
+.hist-bar-track{flex:1;background:#f1f5f9;border-radius:3px;height:7px}
+.hist-bar-fill{height:100%;border-radius:3px;background:#3b82f6}
+.hist-val{width:120px;text-align:right;font-weight:600;color:#0f172a}
+
+footer{text-align:center;font-size:11px;color:#94a3b8;margin-top:32px;padding-top:16px;border-top:1px solid #e2e8f0}
+@media print{.sidebar{display:none}.content{padding:16px}}
+
+/* ── Panel de fechas ── */
+.filter-panel{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px 20px;margin-bottom:24px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.filter-panel h3{font-size:11px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px}
+.filter-presets{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.fp-btn{border:1px solid #cbd5e1;background:#fff;color:#0f2744;border-radius:6px;padding:5px 13px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit}
+.fp-btn:hover{background:#f1f5f9}
+.filter-dates{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.filter-dates label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.05em}
+.filter-dates input[type=date]{border:1px solid #cbd5e1;border-radius:6px;padding:7px 10px;font-size:13px;color:#0f172a;font-family:inherit;background:#fff;cursor:pointer}
+.filter-dates input[type=date]:focus{outline:none;border-color:#0f2744}
+.filter-info{font-size:12px;color:#94a3b8;margin-top:10px}
+.filter-actions{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #f1f5f9;flex-wrap:wrap}
+.btn-update{background:#0f2744;color:#fff;border:none;border-radius:7px;padding:9px 20px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn-update:hover{background:#1e3a5f}
+.btn-update:disabled{background:#94a3b8;cursor:not-allowed}
+.server-hint{font-size:11px;color:#94a3b8;margin-top:8px;display:none}
+
+/* ── Products page ── */
+#products-view{display:none}
+.seg-tabs{display:flex;gap:4px;margin-bottom:24px;background:#fff;border-radius:10px;padding:4px;box-shadow:0 1px 4px rgba(0,0,0,.08);width:fit-content}
+.seg-tab{padding:8px 22px;font-size:13px;font-weight:500;border-radius:7px;cursor:pointer;color:#64748b;border:none;background:transparent;font-family:inherit;transition:.12s}
+.seg-tab.active{background:#0f2744;color:#fff}
+.seg-tab:hover:not(.active){background:#f1f5f9;color:#0f172a}
+.seg-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.seg-bar-track{flex:1;background:#f1f5f9;border-radius:4px;height:8px;overflow:hidden;min-width:60px}
+.seg-bar-fill{height:100%;border-radius:4px;background:#0f2744}
+
+/* ── Panel de progreso ── */
+.progress-panel{background:#0f172a;border-radius:10px;padding:16px;margin-top:14px;display:none}
+.progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.progress-header span{font-size:12px;font-weight:600;color:#e2e8f0}
+.progress-log{height:180px;overflow-y:auto;font-family:'Cascadia Code','Consolas',monospace;font-size:11.5px;line-height:1.6}
+.log-line{color:#94a3b8;padding:1px 0}
+.log-line.success{color:#22c55e;font-weight:600}
+.log-line.error{color:#f43f5e}
+.log-line.warn{color:#f59e0b}
+.log-line.info{color:#60a5fa}
+/* ── Auto-update ── */
+.auto-panel{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 20px;margin-bottom:20px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.auto-panel h3{font-size:11px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.07em;margin-bottom:12px}
+.auto-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.auto-status{font-size:12px;color:#64748b;flex:1;min-width:160px}
+.auto-status strong{color:#0f172a}
+.auto-status .au-ok{color:#16a34a}
+.auto-status .au-err{color:#ef4444}
+.auto-status .au-off{color:#94a3b8}
+.toggle-wrap{display:flex;align-items:center;gap:8px;font-size:13px;color:#374151;font-weight:500;cursor:pointer}
+.toggle{position:relative;display:inline-block;width:40px;height:22px}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;inset:0;background:#cbd5e1;border-radius:11px;transition:.2s}
+.toggle-slider:before{content:'';position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.toggle input:checked + .toggle-slider{background:#16a34a}
+.toggle input:checked + .toggle-slider:before{transform:translateX(18px)}
+.interval-wrap{display:flex;align-items:center;gap:6px;font-size:12px;color:#64748b}
+.interval-wrap select{border:1px solid #cbd5e1;border-radius:6px;padding:4px 8px;font-size:12px;font-family:inherit;background:#fff;color:#0f172a;cursor:pointer}
+.server-hint{font-size:11px;color:#94a3b8;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <h2>Rienda Suelta</h2>
+    <span>MUT</span>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-section">Reportes</div>
+    <a href="#ventas" class="nav-item active" id="nav-ventas" onclick="showMain()"><span class="ni">▦</span> Ventas</a>
+    <a href="#financiero" class="nav-item" onclick="showMain()"><span class="ni">≡</span> Financiero</a>
+    <a href="#dias" class="nav-item" onclick="showMain()"><span class="ni">▤</span> Por Día</a>
+    <a href="#horario" class="nav-item" onclick="showMain()"><span class="ni">◷</span> Por Horario</a>
+    <a href="#" class="nav-item" id="nav-productos" onclick="navToProductos(event)"><span class="ni">◉</span> Productos</a>
+    <a href="#categorias" class="nav-item" onclick="showMain()"><span class="ni">◐</span> Categorías</a>
+    
+  </nav>
+  <div class="sb-footer">
+    Toteat Analytics<br>
+    26-06-2026
+  </div>
+</aside>
+
+<!-- Content -->
+<main class="content">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div class="ph-left">
+      <h1>Dashboard de Ventas</h1>
+      <div class="ph-sub">27 May 2026 → 26 Jun 2026 &nbsp;·&nbsp; 30 días</div>
+      <div class="sparkline-wrap"><svg viewBox="0 0 320 52" width="320" height="52">
+    <line x1="6" y1="26.9" x2="314" y2="26.9" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <polyline points="6.0,35.3 16.6,33.4 27.2,21.9 37.9,7.1 48.5,13.8 59.1,40.6 69.7,33.8 80.3,26.1 91.0,36.3 101.6,30.4 112.2,6.0 122.8,20.4 133.4,35.3 144.1,38.5 154.7,46.0 165.3,32.7 175.9,18.6 186.6,6.9 197.2,19.2 207.8,39.5 218.4,33.2 229.0,42.8 239.7,25.3 250.3,22.6 260.9,10.4 271.5,16.1 282.1,30.6 292.8,29.5 303.4,28.0 314.0,26.7" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="6.0" cy="35.3" r="3.5" fill="#cbd5e1"/><circle cx="16.6" cy="33.4" r="3.5" fill="#cbd5e1"/><circle cx="27.2" cy="21.9" r="3.5" fill="#cbd5e1"/><circle cx="37.9" cy="7.1" r="3.5" fill="#cbd5e1"/><circle cx="48.5" cy="13.8" r="3.5" fill="#cbd5e1"/><circle cx="59.1" cy="40.6" r="3.5" fill="#cbd5e1"/><circle cx="69.7" cy="33.8" r="3.5" fill="#cbd5e1"/><circle cx="80.3" cy="26.1" r="3.5" fill="#cbd5e1"/><circle cx="91.0" cy="36.3" r="3.5" fill="#cbd5e1"/><circle cx="101.6" cy="30.4" r="3.5" fill="#cbd5e1"/><circle cx="112.2" cy="6.0" r="3.5" fill="#22c55e"/><circle cx="122.8" cy="20.4" r="3.5" fill="#cbd5e1"/><circle cx="133.4" cy="35.3" r="3.5" fill="#cbd5e1"/><circle cx="144.1" cy="38.5" r="3.5" fill="#cbd5e1"/><circle cx="154.7" cy="46.0" r="3.5" fill="#f59e0b"/><circle cx="165.3" cy="32.7" r="3.5" fill="#cbd5e1"/><circle cx="175.9" cy="18.6" r="3.5" fill="#cbd5e1"/><circle cx="186.6" cy="6.9" r="3.5" fill="#cbd5e1"/><circle cx="197.2" cy="19.2" r="3.5" fill="#cbd5e1"/><circle cx="207.8" cy="39.5" r="3.5" fill="#cbd5e1"/><circle cx="218.4" cy="33.2" r="3.5" fill="#cbd5e1"/><circle cx="229.0" cy="42.8" r="3.5" fill="#cbd5e1"/><circle cx="239.7" cy="25.3" r="3.5" fill="#cbd5e1"/><circle cx="250.3" cy="22.6" r="3.5" fill="#cbd5e1"/><circle cx="260.9" cy="10.4" r="3.5" fill="#cbd5e1"/><circle cx="271.5" cy="16.1" r="3.5" fill="#cbd5e1"/><circle cx="282.1" cy="30.6" r="3.5" fill="#cbd5e1"/><circle cx="292.8" cy="29.5" r="3.5" fill="#cbd5e1"/><circle cx="303.4" cy="28.0" r="3.5" fill="#cbd5e1"/><circle cx="314.0" cy="26.7" r="3.5" fill="#cbd5e1"/>
+  </svg><span class="sparkline-legend">tendencia diaria &nbsp;·&nbsp; verde = mejor &nbsp;·&nbsp; naranja = menor</span></div>
+    </div>
+    <div class="ph-actions">
+      <button class="btn btn-ghost" onclick="window.print()">⎙ &nbsp;Imprimir</button>
+    </div>
+  </div>
+
+  <!-- Panel de auto-actualizacion -->
+  <div class="auto-panel" id="auto-panel" style="display:none">
+    <h3>Actualizacion Automatica</h3>
+    <div class="auto-row">
+      <div class="auto-status" id="auto-status"><span class="au-off">Conectando con servidor...</span></div>
+      <label class="toggle-wrap">
+        <label class="toggle"><input type="checkbox" id="auto-toggle" onchange="toggleAuto(this.checked)"><span class="toggle-slider"></span></label>
+        Auto-actualizar
+      </label>
+      <div class="interval-wrap">
+        Cada
+        <select id="auto-interval" onchange="setInterval_(+this.value)">
+          <option value="15">15 min</option>
+          <option value="30">30 min</option>
+          <option value="60" selected>1 hora</option>
+          <option value="120">2 horas</option>
+          <option value="240">4 horas</option>
+        </select>
+      </div>
+    </div>
+    <div class="server-hint" id="server-hint-auto">Para actualizacion automatica, abre primero <strong>server.bat</strong></div>
+  </div>
+
+  <!-- Panel de fechas -->
+  <div class="filter-panel">
+    <h3>Cambiar periodo de consulta</h3>
+    <div class="filter-presets">
+      <button class="fp-btn" onclick="setPreset(7)">7 dias</button>
+      <button class="fp-btn" onclick="setPreset(14)">14 dias</button>
+      <button class="fp-btn" onclick="setPreset(30)" id="btn-30">30 dias</button>
+      <button class="fp-btn" onclick="setThisMonth()">Este mes</button>
+      <button class="fp-btn" onclick="setPrevMonth()">Mes anterior</button>
+      <button class="fp-btn" onclick="setThisYear()">Este ano</button>
+    </div>
+    <div class="filter-dates">
+      <label>Desde <input type="date" id="inp-from" value="2026-05-27" max="2026-06-26"></label>
+      <label>Hasta <input type="date" id="inp-to"   value="2026-06-26"   max="2026-06-26"></label>
+    </div>
+    <div class="filter-info" id="filter-info"></div>
+    <div class="filter-actions">
+      <button class="btn-update" id="btn-update" onclick="actualizarDashboard()">&#8635; Actualizar Dashboard</button>
+    </div>
+    <div class="server-hint" id="server-hint">
+      Para actualizacion automatica, abre primero <strong>server.bat</strong>
+    </div>
+    <div class="progress-panel" id="progress-panel">
+      <div class="progress-header">
+        <span id="progress-title">Actualizando...</span>
+      </div>
+      <div class="progress-log" id="progress-log"></div>
+    </div>
+  </div>
+
+  <!-- Vista principal -->
+  <div id="main-view">
+
+  <!-- Insights -->
+  <div class="insights"><div class="insight-pill"><span class="ii" style="color:#22c55e">↑</span><span>Mejor día: <strong>Sáb 6</strong> con $3.811.055 (200 órdenes)</span></div><div class="insight-pill"><span class="ii" style="color:#f59e0b">↓</span><span>Menor día: <strong>Mié 10</strong> con $1.663.865 — 129% menos que el mejor día</span></div><div class="insight-pill"><span class="ii" style="color:#22c55e">✓</span><span>Margen del <strong>56.2%</strong> — excelente</span></div><div class="insight-pill"><span class="ii" style="color:#a855f7">★</span><span>Producto estrella: <strong>Lomo Liso Angus 250 gr</strong> — 14.3% de Venta Neta</span></div><div class="insight-pill"><span class="ii" style="color:#06b6d4">→</span><span><strong>Carnes</strong> representa el 68% de la venta neta</span></div></div>
+
+  <!-- KPIs principales -->
+  <section id="ventas">
+    <div class="section-title">KPIs Principales — 27 May 2026 → 26 Jun 2026</div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon blue">$</div>
+        <div class="kpi-label">Venta Bruta</div>
+        <div class="kpi-value">$96.005.220</div>
+        <div class="kpi-sub">Prom. diario: $3.200.174</div>
+        
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon green">↗</div>
+        <div class="kpi-label">Venta Neta</div>
+        <div class="kpi-value">$80.677.464</div>
+        <div class="kpi-sub">Prom. diario: $2.689.249</div>
+        
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon teal">%</div>
+        <div class="kpi-label">Margen Neto</div>
+        <div class="kpi-value">$45.327.485</div>
+        <div class="kpi-sub">56.2% sobre Venta Neta</div>
+        
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon purple">#</div>
+        <div class="kpi-label">Órdenes</div>
+        <div class="kpi-value">4.162</div>
+        <div class="kpi-sub">≈ 139 / día</div>
+        
+      </div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon amber">⌀</div>
+        <div class="kpi-label">Ticket Promedio Neto</div>
+        <div class="kpi-value">$19.384</div>
+        <div class="kpi-sub">Bruto: $23.067</div>
+        
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon slate">⊟</div>
+        <div class="kpi-label">Costo Total</div>
+        <div class="kpi-value">$35.267.677</div>
+        <div class="kpi-sub">43.7% de Venta Neta</div>
+        
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon rose">%</div>
+        <div class="kpi-label">IVA</div>
+        <div class="kpi-value">$15.327.756</div>
+        <div class="kpi-sub">16.0% de Venta Bruta</div>
+        
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon indigo">☰</div>
+        <div class="kpi-label">Productos Vendidos</div>
+        <div class="kpi-value">10.512</div>
+        <div class="kpi-sub">2.53 por orden</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Desglose financiero -->
+  <section id="financiero">
+    <div class="section-title">Desglose Financiero</div>
+    <div class="two-col">
+      <div class="card">
+        <h3>Estado de Resultados</h3>
+        <div class="detail-row"><span class="lbl">Venta Bruta</span><span class="val">$96.005.220</span></div>
+        <div class="detail-row"><span class="lbl">− Descuentos</span><span class="val dim">$0</span></div>
+        <div class="detail-row"><span class="lbl">− IVA</span><span class="val neg">−$15.327.756</span></div>
+        <div class="detail-row"><span class="lbl">Venta Neta</span><span class="val pos">$80.677.464</span></div>
+        <div class="detail-row"><span class="lbl">− Costo Productos</span><span class="val neg">−$35.267.677</span></div>
+        <div class="detail-row"><span class="lbl">Margen Neto</span><span class="val pos">$45.327.485</span></div>
+      </div>
+      <div class="card">
+        <h3>Ratios</h3>
+        <div class="detail-row"><span class="lbl">Margen / Venta Neta</span><span class="val pos">56.2%</span></div>
+        <div class="detail-row"><span class="lbl">Costo / Venta Neta</span><span class="val">43.7%</span></div>
+        <div class="detail-row"><span class="lbl">IVA / Venta Bruta</span><span class="val">16.0%</span></div>
+        <div class="detail-row"><span class="lbl">Ticket neto / orden</span><span class="val">$19.384</span></div>
+        <div class="detail-row"><span class="lbl">Ticket bruto / orden</span><span class="val">$23.067</span></div>
+        <div class="detail-row"><span class="lbl">Venta neta / día</span><span class="val">$2.689.249</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ventas por día -->
+  
+  <section id="dias">
+    <div class="section-title">Ventas por Día</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Día</th>
+          <th class="num">Venta Neta</th>
+          <th class="num">Órdenes</th>
+          <th class="num">Ticket Prom.</th>
+          <th class="num">vs Prom.</th>
+        </tr></thead>
+        <tbody><tr class="best-row">
+      <td>Sáb 6</td>
+      <td class="num">$3.811.055</td>
+      <td class="num">200</td>
+      <td class="num">$19.055</td>
+      <td class="num"><span class="up">+41.7%</span></td>
+    </tr>
+<tr >
+      <td>Sáb 13</td>
+      <td class="num">$3.760.135</td>
+      <td class="num">173</td>
+      <td class="num">$21.735</td>
+      <td class="num"><span class="up">+39.8%</span></td>
+    </tr>
+<tr >
+      <td>Sáb 30</td>
+      <td class="num">$3.751.216</td>
+      <td class="num">169</td>
+      <td class="num">$22.197</td>
+      <td class="num"><span class="up">+39.5%</span></td>
+    </tr>
+<tr >
+      <td>Sáb 20</td>
+      <td class="num">$3.576.883</td>
+      <td class="num">152</td>
+      <td class="num">$23.532</td>
+      <td class="num"><span class="up">+33.0%</span></td>
+    </tr>
+<tr >
+      <td>Dom 31</td>
+      <td class="num">$3.390.954</td>
+      <td class="num">141</td>
+      <td class="num">$24.049</td>
+      <td class="num"><span class="up">+26.1%</span></td>
+    </tr>
+<tr >
+      <td>Dom 21</td>
+      <td class="num">$3.267.106</td>
+      <td class="num">136</td>
+      <td class="num">$24.023</td>
+      <td class="num"><span class="up">+21.5%</span></td>
+    </tr>
+<tr >
+      <td>Vie 12</td>
+      <td class="num">$3.135.929</td>
+      <td class="num">159</td>
+      <td class="num">$19.723</td>
+      <td class="num"><span class="up">+16.6%</span></td>
+    </tr>
+<tr >
+      <td>Dom 14</td>
+      <td class="num">$3.103.662</td>
+      <td class="num">134</td>
+      <td class="num">$23.162</td>
+      <td class="num"><span class="up">+15.4%</span></td>
+    </tr>
+<tr >
+      <td>Dom 7</td>
+      <td class="num">$3.036.800</td>
+      <td class="num">141</td>
+      <td class="num">$21.538</td>
+      <td class="num"><span class="up">+12.9%</span></td>
+    </tr>
+<tr >
+      <td>Vie 29</td>
+      <td class="num">$2.958.875</td>
+      <td class="num">158</td>
+      <td class="num">$18.727</td>
+      <td class="num"><span class="up">+10.0%</span></td>
+    </tr>
+<tr >
+      <td>Vie 19</td>
+      <td class="num">$2.917.696</td>
+      <td class="num">155</td>
+      <td class="num">$18.824</td>
+      <td class="num"><span class="up">+8.5%</span></td>
+    </tr>
+<tr >
+      <td>Jue 18</td>
+      <td class="num">$2.774.617</td>
+      <td class="num">141</td>
+      <td class="num">$19.678</td>
+      <td class="num"><span class="up">+3.2%</span></td>
+    </tr>
+<tr >
+      <td>Mié 3</td>
+      <td class="num">$2.731.292</td>
+      <td class="num">145</td>
+      <td class="num">$18.836</td>
+      <td class="num"><span class="up">+1.6%</span></td>
+    </tr>
+<tr >
+      <td>Jue 25</td>
+      <td class="num">$2.699.731</td>
+      <td class="num">142</td>
+      <td class="num">$19.012</td>
+      <td class="num"><span class="up">+0.4%</span></td>
+    </tr>
+<tr >
+      <td>Mié 24</td>
+      <td class="num">$2.630.042</td>
+      <td class="num">156</td>
+      <td class="num">$16.859</td>
+      <td class="num"><span class="dn">-2.2%</span></td>
+    </tr>
+<tr >
+      <td>Mar 23</td>
+      <td class="num">$2.548.206</td>
+      <td class="num">136</td>
+      <td class="num">$18.737</td>
+      <td class="num"><span class="dn">-5.2%</span></td>
+    </tr>
+<tr >
+      <td>Vie 5</td>
+      <td class="num">$2.501.479</td>
+      <td class="num">124</td>
+      <td class="num">$20.173</td>
+      <td class="num"><span class="dn">-7.0%</span></td>
+    </tr>
+<tr >
+      <td>Lun 22</td>
+      <td class="num">$2.492.706</td>
+      <td class="num">123</td>
+      <td class="num">$20.266</td>
+      <td class="num"><span class="dn">-7.3%</span></td>
+    </tr>
+<tr >
+      <td>Jue 11</td>
+      <td class="num">$2.377.020</td>
+      <td class="num">140</td>
+      <td class="num">$16.979</td>
+      <td class="num"><span class="dn">-11.6%</span></td>
+    </tr>
+<tr >
+      <td>Mar 16</td>
+      <td class="num">$2.351.884</td>
+      <td class="num">124</td>
+      <td class="num">$18.967</td>
+      <td class="num"><span class="dn">-12.5%</span></td>
+    </tr>
+<tr >
+      <td>Jue 28</td>
+      <td class="num">$2.342.046</td>
+      <td class="num">135</td>
+      <td class="num">$17.348</td>
+      <td class="num"><span class="dn">-12.9%</span></td>
+    </tr>
+<tr >
+      <td>Mar 2</td>
+      <td class="num">$2.321.147</td>
+      <td class="num">126</td>
+      <td class="num">$18.422</td>
+      <td class="num"><span class="dn">-13.7%</span></td>
+    </tr>
+<tr >
+      <td>Mié 27</td>
+      <td class="num">$2.240.027</td>
+      <td class="num">142</td>
+      <td class="num">$15.775</td>
+      <td class="num"><span class="dn">-16.7%</span></td>
+    </tr>
+<tr >
+      <td>Lun 8</td>
+      <td class="num">$2.238.749</td>
+      <td class="num">118</td>
+      <td class="num">$18.972</td>
+      <td class="num"><span class="dn">-16.8%</span></td>
+    </tr>
+<tr >
+      <td>Jue 4</td>
+      <td class="num">$2.184.169</td>
+      <td class="num">129</td>
+      <td class="num">$16.932</td>
+      <td class="num"><span class="dn">-18.8%</span></td>
+    </tr>
+<tr >
+      <td>Mar 9</td>
+      <td class="num">$2.068.394</td>
+      <td class="num">127</td>
+      <td class="num">$16.287</td>
+      <td class="num"><span class="flat">-23.1%</span></td>
+    </tr>
+<tr >
+      <td>Lun 15</td>
+      <td class="num">$2.013.253</td>
+      <td class="num">112</td>
+      <td class="num">$17.975</td>
+      <td class="num"><span class="flat">-25.1%</span></td>
+    </tr>
+<tr >
+      <td>Lun 1</td>
+      <td class="num">$1.952.786</td>
+      <td class="num">107</td>
+      <td class="num">$18.250</td>
+      <td class="num"><span class="flat">-27.4%</span></td>
+    </tr>
+<tr >
+      <td>Mié 17</td>
+      <td class="num">$1.835.740</td>
+      <td class="num">116</td>
+      <td class="num">$15.825</td>
+      <td class="num"><span class="flat">-31.7%</span></td>
+    </tr>
+<tr class="worst-row">
+      <td>Mié 10</td>
+      <td class="num">$1.663.865</td>
+      <td class="num">101</td>
+      <td class="num">$16.474</td>
+      <td class="num"><span class="flat">-38.1%</span></td>
+    </tr></tbody>
+      </table>
+      <div class="table-footer">Promedio diario: $2.689.249 &nbsp;·&nbsp; Verde = mejor día &nbsp;·&nbsp; Naranja = menor día</div>
+    </div>
+  </section>
+
+  <!-- Distribución horaria -->
+  
+  <section id="horario">
+    <div class="section-title">Distribución Horaria (productos vendidos)</div>
+    <div class="card">
+      <div class="bar-chart"><div class="bar-row">
+    <span class="blbl">12 PM</span>
+    <div class="bar-track"><div class="bar-fill blue" style="width:27.9%"></div></div>
+    <span class="bval">714 uds</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">01 PM</span>
+    <div class="bar-track"><div class="bar-fill blue" style="width:100.0%"></div></div>
+    <span class="bval">2563 uds</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">02 PM</span>
+    <div class="bar-track"><div class="bar-fill green" style="width:88.2%"></div></div>
+    <span class="bval">2260 uds</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">03 PM</span>
+    <div class="bar-track"><div class="bar-fill green" style="width:66.2%"></div></div>
+    <span class="bval">1696 uds</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">04 PM</span>
+    <div class="bar-track"><div class="bar-fill cyan" style="width:39.7%"></div></div>
+    <span class="bval">1017 uds</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">05 PM</span>
+    <div class="bar-track"><div class="bar-fill cyan" style="width:23.4%"></div></div>
+    <span class="bval">599 uds</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">06 PM</span>
+    <div class="bar-track"><div class="bar-fill amber" style="width:22.9%"></div></div>
+    <span class="bval">587 uds</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">07 PM</span>
+    <div class="bar-track"><div class="bar-fill amber" style="width:28.3%"></div></div>
+    <span class="bval">726 uds</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">08 PM</span>
+    <div class="bar-track"><div class="bar-fill slate" style="width:12.2%"></div></div>
+    <span class="bval">313 uds</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">09 PM</span>
+    <div class="bar-track"><div class="bar-fill slate" style="width:1.4%"></div></div>
+    <span class="bval">37 uds</span>
+  </div></div>
+      <p style="font-size:11px;color:#94a3b8;margin-top:12px">Total: 10.512 productos vendidos</p>
+    </div>
+  </section>
+
+  <!-- Top Productos -->
+  
+  <section id="productos">
+    <div class="section-title">Top Productos y Subcategorías</div>
+    <div class="two-col">
+      <div class="card">
+        <h3>Top Productos por Venta Neta</h3>
+        <div class="bar-chart"><div class="bar-row">
+    <span class="blbl">Lomo Liso Angus 250 gr</span>
+    <div class="bar-track"><div class="bar-fill green" style="width:100.0%"></div></div>
+    <span class="bval">$11.527.296</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">Lomo Vetado Angus 25…</span>
+    <div class="bar-track"><div class="bar-fill green" style="width:98.3%"></div></div>
+    <span class="bval">$11.336.076</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">LISO PRIME</span>
+    <div class="bar-track"><div class="bar-fill blue" style="width:98.2%"></div></div>
+    <span class="bval">$11.324.536</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">Picaña Argentina</span>
+    <div class="bar-track"><div class="bar-fill blue" style="width:58.6%"></div></div>
+    <span class="bval">$6.757.004</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">Entraña 200 gr.</span>
+    <div class="bar-track"><div class="bar-fill purple" style="width:49.4%"></div></div>
+    <span class="bval">$5.697.288</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">PARRILADA RIENDA SUE…</span>
+    <div class="bar-track"><div class="bar-fill amber" style="width:47.4%"></div></div>
+    <span class="bval">$5.468.962</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">Medallón de Filete E…</span>
+    <div class="bar-track"><div class="bar-fill amber" style="width:20.6%"></div></div>
+    <span class="bval">$2.377.898</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">ASIENTO</span>
+    <div class="bar-track"><div class="bar-fill cyan" style="width:14.1%"></div></div>
+    <span class="bval">$1.625.390</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">La Magnánima</span>
+    <div class="bar-track"><div class="bar-fill cyan" style="width:12.5%"></div></div>
+    <span class="bval">$1.443.940</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">COSTELETA 600GR</span>
+    <div class="bar-track"><div class="bar-fill teal" style="width:9.8%"></div></div>
+    <span class="bval">$1.128.893</span>
+  </div></div>
+      </div>
+      <div class="card">
+        <h3>Venta por Subcategoría</h3>
+        <div class="bar-chart"><div class="bar-row">
+    <span class="blbl">Angus</span>
+    <div class="bar-track"><div class="bar-fill green" style="width:100.0%"></div></div>
+    <span class="bval">$53.459.569</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">Bebidas</span>
+    <div class="bar-track"><div class="bar-fill green" style="width:12.9%"></div></div>
+    <span class="bval">$6.880.388</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">Sándwiches</span>
+    <div class="bar-track"><div class="bar-fill blue" style="width:7.0%"></div></div>
+    <span class="bval">$3.749.422</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">Hamburguesas</span>
+    <div class="bar-track"><div class="bar-fill blue" style="width:5.0%"></div></div>
+    <span class="bval">$2.693.985</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">Cervezas</span>
+    <div class="bar-track"><div class="bar-fill purple" style="width:4.2%"></div></div>
+    <span class="bval">$2.237.996</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">Pollo</span>
+    <div class="bar-track"><div class="bar-fill amber" style="width:1.2%"></div></div>
+    <span class="bval">$655.650</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">Salmón</span>
+    <div class="bar-track"><div class="bar-fill amber" style="width:1.1%"></div></div>
+    <span class="bval">$584.403</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">Niños</span>
+    <div class="bar-track"><div class="bar-fill cyan" style="width:0.1%"></div></div>
+    <span class="bval">$58.740</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">Postre</span>
+    <div class="bar-track"><div class="bar-fill cyan" style="width:0.0%"></div></div>
+    <span class="bval">$1.681</span>
+  </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categorías -->
+  
+  <section id="categorias">
+    <div class="section-title">Venta por Categoría Base</div>
+    <div class="card">
+      <div class="bar-chart"><div class="bar-row">
+    <span class="blbl">Carnes</span>
+    <div class="bar-track"><div class="bar-fill green" style="width:100.0%"></div></div>
+    <span class="bval">$54.758.362</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">Liquidos</span>
+    <div class="bar-track"><div class="bar-fill green" style="width:16.7%"></div></div>
+    <span class="bval">$9.118.384</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">Para Empezar</span>
+    <div class="bar-track"><div class="bar-fill blue" style="width:15.9%"></div></div>
+    <span class="bval">$8.691.870</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">Hamburguesas y Sándwiches</span>
+    <div class="bar-track"><div class="bar-fill blue" style="width:11.8%"></div></div>
+    <span class="bval">$6.445.088</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">Extras</span>
+    <div class="bar-track"><div class="bar-fill purple" style="width:1.5%"></div></div>
+    <span class="bval">$824.954</span>
+  </div>
+<div class="bar-row">
+    <span class="blbl">cerdo</span>
+    <div class="bar-track"><div class="bar-fill amber" style="width:1.4%"></div></div>
+    <span class="bval">$756.504</span>
+  </div></div>
+    </div>
+  </section>
+
+  <!-- Histórico -->
+  
+
+  </div><!-- /main-view -->
+
+  <!-- Vista de Productos -->
+  <div id="products-view">
+    <div class="page-header">
+      <div class="ph-left">
+        <h1>Gestion de Productos</h1>
+        <div class="ph-sub">27 May 2026 → 26 Jun 2026 &nbsp;·&nbsp; 30 dias</div>
+      </div>
+      <div class="ph-actions">
+        <button class="btn btn-ghost" onclick="showMain()">&#8592; Volver al Dashboard</button>
+      </div>
+    </div>
+
+    <div class="seg-tabs">
+      <button class="seg-tab active" data-seg="todos" onclick="showSeg('todos')">Todos</button>
+      <button class="seg-tab" data-seg="platos" onclick="showSeg('platos')">Platos</button>
+      <button class="seg-tab" data-seg="sandwich" onclick="showSeg('sandwich')">Sandwich</button>
+      <button class="seg-tab" data-seg="bebidas" onclick="showSeg('bebidas')">Bebidas</button>
+      <button class="seg-tab" data-seg="cervezas" onclick="showSeg('cervezas')">Cervezas</button>
+      <button class="seg-tab" data-seg="aperitivo" onclick="showSeg('aperitivo')">Aperitivo</button>
+      <button class="seg-tab" data-seg="otros" onclick="showSeg('otros')">Otros</button>
+    </div>
+
+    <div class="seg-kpis" id="seg-kpis"></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th style="width:32px">#</th>
+          <th>Producto</th>
+          <th class="num">Uds.</th>
+          <th class="num">Venta Neta</th>
+          <th class="num">Precio Prom.</th>
+          <th class="num">Margen</th>
+          <th class="num">% seg.</th>
+          <th style="width:120px">Participacion</th>
+        </tr></thead>
+        <tbody id="prod-tbody"></tbody>
+      </table>
+      <div class="table-footer" id="prod-footer"></div>
+    </div>
+  </div><!-- /products-view -->
+
+  <footer>
+    Generado el 26-06-2026 &nbsp;·&nbsp; 27 May 2026 → 26 Jun 2026 &nbsp;·&nbsp; Fuente: Toteat Analytics &nbsp;·&nbsp; Rienda Suelta MUT
+  </footer>
+
+</main>
+</div>
+
+<script>
+const PAGE_LOAD_TS = Date.now();
+const SERVER = 'http://localhost:3000';
+
+function fmtDate(d) { return d.toISOString().slice(0,10); }
+function fmtTime(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  return d.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+}
+function fmtRelMin(isoFuture) {
+  if (!isoFuture) return '';
+  const mins = Math.round((new Date(isoFuture) - Date.now()) / 60000);
+  if (mins <= 0) return 'en breve';
+  if (mins < 60) return 'en ' + mins + ' min';
+  return 'en ' + Math.round(mins / 60) + ' h';
+}
+
+// ── Date picker ───────────────────────────────────────────────────────────────
+function setPreset(days) {
+  const to = new Date(), from = new Date();
+  from.setDate(from.getDate() - days);
+  document.getElementById('inp-from').value = fmtDate(from);
+  document.getElementById('inp-to').value   = fmtDate(to);
+  updateInfo();
+}
+function setThisMonth() {
+  const t = new Date();
+  document.getElementById('inp-from').value = fmtDate(new Date(t.getFullYear(), t.getMonth(), 1));
+  document.getElementById('inp-to').value   = fmtDate(t);
+  updateInfo();
+}
+function setPrevMonth() {
+  const last  = new Date(new Date().getFullYear(), new Date().getMonth(), 0);
+  const first = new Date(last.getFullYear(), last.getMonth(), 1);
+  document.getElementById('inp-from').value = fmtDate(first);
+  document.getElementById('inp-to').value   = fmtDate(last);
+  updateInfo();
+}
+function setThisYear() {
+  const t = new Date();
+  document.getElementById('inp-from').value = t.getFullYear() + '-01-01';
+  document.getElementById('inp-to').value   = fmtDate(t);
+  updateInfo();
+}
+function updateInfo() {
+  const from = document.getElementById('inp-from').value;
+  const to   = document.getElementById('inp-to').value;
+  const el   = document.getElementById('filter-info');
+  if (!from || !to) { el.textContent = ''; return; }
+  if (from > to)    { el.textContent = 'La fecha Desde debe ser anterior a Hasta.'; el.style.color='#ef4444'; return; }
+  const days = Math.round((new Date(to) - new Date(from)) / 86400000) + 1;
+  el.textContent = 'Periodo seleccionado: ' + days + ' dias';
+  el.style.color = '#94a3b8';
+}
+document.getElementById('inp-from').addEventListener('change', updateInfo);
+document.getElementById('inp-to').addEventListener('change', updateInfo);
+updateInfo();
+
+// ── Log helper ────────────────────────────────────────────────────────────────
+function addLog(msg, type) {
+  const log = document.getElementById('progress-log');
+  const div = document.createElement('div');
+  div.className = 'log-line' + (type ? ' ' + type : '');
+  div.textContent = msg;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+
+// ── Actualizar manual ─────────────────────────────────────────────────────────
+async function actualizarDashboard() {
+  const from = document.getElementById('inp-from').value;
+  const to   = document.getElementById('inp-to').value;
+  if (!from || !to || from > to) { alert('Selecciona un rango valido.'); return; }
+
+  const btn   = document.getElementById('btn-update');
+  const panel = document.getElementById('progress-panel');
+  const logEl = document.getElementById('progress-log');
+  const title = document.getElementById('progress-title');
+
+  btn.disabled      = true;
+  btn.textContent   = 'Actualizando...';
+  panel.style.display = 'block';
+  logEl.innerHTML   = '';
+  title.textContent = 'Actualizando...';
+
+  try {
+    const resp = await fetch(SERVER + '/actualizar', {
+      method:  'POST',
+      headers: {'Content-Type': 'application/json'},
+      body:    JSON.stringify({ from, to })
+    });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+
+    const reader = resp.body.getReader();
+    const dec    = new TextDecoder();
+    let buf = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const parts = buf.split('\n\n');
+      buf = parts.pop();
+      for (const part of parts) {
+        if (!part.startsWith('data: ')) continue;
+        try {
+          const data = JSON.parse(part.slice(6));
+          if (data.msg) addLog(data.msg);
+          if (data.done && data.success) {
+            title.textContent = 'Listo';
+            addLog('Recargando dashboard...', 'success');
+            setTimeout(() => location.reload(), 1800);
+          }
+          if (data.done && data.error) {
+            title.textContent = 'Error';
+            if (data.errorDetail) addLog(data.errorDetail, 'error');
+            else addLog('Error. Revisa el log de la consola del server.bat.', 'error');
+            btn.disabled    = false;
+            btn.textContent = '↺ Actualizar Dashboard';
+          }
+        } catch {}
+      }
+    }
+  } catch (e) {
+    panel.style.display = 'none';
+    document.getElementById('server-hint').style.display = 'block';
+    btn.disabled    = false;
+    btn.textContent = '↺ Actualizar Dashboard';
+  }
+}
+
+// ── Auto-update panel ─────────────────────────────────────────────────────────
+let _autoEnabled  = false;
+let _pollTimer    = null;
+
+async function pingServer() {
+  try {
+    const r = await fetch(SERVER + '/ping', { signal: AbortSignal.timeout(2000) });
+    return r.ok;
+  } catch { return false; }
+}
+
+async function fetchStatus() {
+  try {
+    const r = await fetch(SERVER + '/status', { signal: AbortSignal.timeout(3000) });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch { return null; }
+}
+
+function renderAutoStatus(s) {
+  const el = document.getElementById('auto-status');
+  if (!s) { el.innerHTML = '<span class="au-off">Servidor no disponible — abre server.bat</span>'; return; }
+
+  const upd = s.lastUpdate ? ('Ultima: <strong>' + fmtTime(s.lastUpdate) + '</strong>') : 'Sin actualizaciones aun';
+  const next = s.autoEnabled && s.nextUpdate ? (' &nbsp;·&nbsp; Proxima ' + fmtRelMin(s.nextUpdate)) : '';
+  const err  = s.lastError   ? (' &nbsp;<span class="au-err">⚠ ' + s.lastError + '</span>') : '';
+  const run  = s.running     ? ' &nbsp;<span class="au-ok">Actualizando...</span>' : '';
+  el.innerHTML = upd + next + err + run;
+
+  const tog = document.getElementById('auto-toggle');
+  if (tog.checked !== s.autoEnabled) {
+    tog.checked = s.autoEnabled;
+    _autoEnabled = s.autoEnabled;
+  }
+  const sel = document.getElementById('auto-interval');
+  sel.value = String(s.autoInterval || 60);
+}
+
+async function toggleAuto(enabled) {
+  _autoEnabled = enabled;
+  try {
+    await fetch(SERVER + '/config', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ enabled })
+    });
+  } catch {}
+}
+
+async function setInterval_(mins) {
+  try {
+    await fetch(SERVER + '/config', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ interval: mins })
+    });
+  } catch {}
+}
+
+// Poll /status every 30s; reload if data was updated after page load
+async function pollStatus() {
+  const online = await pingServer();
+  const panel  = document.getElementById('auto-panel');
+  const hint   = document.getElementById('server-hint-auto');
+
+  if (!online) {
+    panel.style.display = 'block';
+    hint.style.display  = 'block';
+    renderAutoStatus(null);
+    return;
+  }
+
+  hint.style.display  = 'none';
+  panel.style.display = 'block';
+
+  const s = await fetchStatus();
+  if (s) {
+    renderAutoStatus(s);
+    if (s.lastUpdate) {
+      const updTs = new Date(s.lastUpdate).getTime();
+      if (updTs > PAGE_LOAD_TS + 5000) {
+        // Hay datos mas recientes que esta pagina — recargar silenciosamente
+        location.reload();
+        return;
+      }
+    }
+  }
+}
+
+// Arrancar polling
+pollStatus();
+_pollTimer = setInterval(pollStatus, 30000);
+
+// ── Navegacion por paginas ────────────────────────────────────────────────────
+function navToProductos(e) {
+  if (e) e.preventDefault();
+  document.getElementById('main-view').style.display      = 'none';
+  document.getElementById('products-view').style.display  = 'block';
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('nav-productos').classList.add('active');
+  initProductsView();
+}
+
+function showMain() {
+  document.getElementById('main-view').style.display      = 'block';
+  document.getElementById('products-view').style.display  = 'none';
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('nav-ventas').classList.add('active');
+}
+
+// ── Datos y logica de productos ───────────────────────────────────────────────
+const TOTAL_VN   = 80677464;
+const ALL_PRODS  = [{"name":"Lomo Liso Angus 250 gr","qty":1056,"vn":11527296,"vb":13717440,"costo":0,"precio":12990},{"name":"Lomo Vetado Angus 250 gr","qty":794,"vn":11336076,"vb":13490060,"costo":0,"precio":16990},{"name":"LISO PRIME","qty":899,"vn":11324536,"vb":13476010,"costo":0,"precio":14990},{"name":"Picaña Argentina","qty":619,"vn":6757004,"vb":8040810,"costo":0,"precio":12990},{"name":"Entraña 200 gr.","qty":424,"vn":5697288,"vb":6779760,"costo":0,"precio":15990},{"name":"PARRILADA RIENDA SUELTA","qty":186,"vn":5468962,"vb":6508140,"costo":0,"precio":34990},{"name":"Medallón de Filete Envuelto en Tocino con Salsa a la Piminetia 200 gr.","qty":236,"vn":2377898,"vb":2829640,"costo":0,"precio":11990},{"name":"ASIENTO","qty":176,"vn":1625390,"vb":1934240,"costo":0,"precio":10990},{"name":"La Magnánima","qty":172,"vn":1443940,"vb":1718280,"costo":0,"precio":9990},{"name":"COSTELETA 600GR","qty":64,"vn":1128893,"vb":1343360,"costo":0,"precio":20990},{"name":"COCA COLA ZERO","qty":505,"vn":1061001,"vb":1262500,"costo":0,"precio":2500},{"name":"NUEVA CHORRILLANA","qty":63,"vn":1058276,"vb":1259370,"costo":0,"precio":19990},{"name":"COCA COLA ORIGINAL","qty":475,"vn":997971,"vb":1187500,"costo":0,"precio":2500},{"name":"Barros Lujo","qty":89,"vn":896758,"vb":1067110,"costo":0,"precio":11990},{"name":"CORTE DEL DIA","qty":81,"vn":816150,"vb":971190,"costo":0,"precio":11990},{"name":"Hamburguesa 1/4 de Kilo (250 grs)","qty":95,"vn":797525,"vb":949050,"costo":0,"precio":9990},{"name":"Salmón Patagónico 180 gr","qty":58,"vn":584403,"vb":695420,"costo":0,"precio":11990},{"name":"TXORRILLANA","qty":73,"vn":551503,"vb":656270,"costo":0,"precio":8990},{"name":"COPA DE VINO","qty":158,"vn":529774,"vb":630420,"costo":0,"precio":3990},{"name":"Pechuga Grillada 230 gr","qty":62,"vn":520490,"vb":619380,"costo":0,"precio":9990},{"name":"LA ROYAL","qty":56,"vn":517167,"vb":615440,"costo":0,"precio":10990},{"name":"PEPSI ZERO","qty":286,"vn":480727,"vb":572000,"costo":0,"precio":2000},{"name":"MAGNANIMA PM","qty":56,"vn":470120,"vb":559440,"costo":0,"precio":9990},{"name":"MALAYA","qty":62,"vn":468406,"vb":557380,"costo":0,"precio":8990},{"name":"BABY RIBS","qty":45,"vn":453415,"vb":539550,"costo":0,"precio":11990},{"name":"ROYAL PM","qty":53,"vn":444935,"vb":529470,"costo":0,"precio":9990},{"name":"Mineral SIN Gas","qty":264,"vn":443767,"vb":528000,"costo":0,"precio":2000},{"name":"TOROBAYO 500cc","qty":84,"vn":422845,"vb":503160,"costo":0,"precio":5990},{"name":"HAMBURGUESA 1/4 KL PM","qty":49,"vn":411355,"vb":489510,"costo":0,"precio":9990},{"name":"Pepsi","qty":231,"vn":388274,"vb":462000,"costo":0,"precio":2000},{"name":"LA NUEVA","qty":42,"vn":387875,"vb":461580,"costo":0,"precio":10990},{"name":"LA NUEVA PM","qty":41,"vn":344195,"vb":409590,"costo":0,"precio":9990},{"name":"SPRITE ZERO","qty":163,"vn":342463,"vb":407500,"costo":0,"precio":2500},{"name":"CERVEZA","qty":115,"vn":337293,"vb":401350,"costo":0,"precio":3490},{"name":"BARROS LUJO PM + BEBIDA O JUGO","qty":40,"vn":335800,"vb":399600,"costo":0,"precio":9990},{"name":"Ginger Ale","qty":199,"vn":334492,"vb":398000,"costo":0,"precio":2000},{"name":"TOROBAYO  330cc","qty":98,"vn":328594,"vb":391020,"costo":0,"precio":3990},{"name":"Mineral CON Gas","qty":187,"vn":314331,"vb":374000,"costo":0,"precio":2000},{"name":"SPRITE","qty":143,"vn":300443,"vb":357500,"costo":0,"precio":2500},{"name":"CHULETAS DE CORDERO","qty":24,"vn":282146,"vb":335760,"costo":0,"precio":13990},{"name":"BEBIDA PM","qty":314,"vn":263838,"vb":314000,"costo":0,"precio":1000},{"name":"INCA KOLA","qty":123,"vn":258422,"vb":307500,"costo":0,"precio":2500},{"name":"LOA  PALE LAGER","qty":50,"vn":251695,"vb":299500,"costo":0,"precio":5990},{"name":"PORCION DE PAPAS","qty":98,"vn":247058,"vb":294000,"costo":0,"precio":3000},{"name":"FANTA ORIGINAL","qty":113,"vn":237413,"vb":282500,"costo":0,"precio":2500},{"name":"Coca Cola Zero","qty":108,"vn":226907,"vb":270000,"costo":0,"precio":2500},{"name":"MECHADA","qty":28,"vn":211540,"vb":251720,"costo":0,"precio":8990},{"name":"GINGER ALE ZERO","qty":122,"vn":205074,"vb":244000,"costo":0,"precio":2000},{"name":"FANTA ZERO","qty":96,"vn":201696,"vb":240000,"costo":0,"precio":2500},{"name":"PICADA RIENDA SUELTA","qty":40,"vn":184521,"vb":219600,"costo":0,"precio":5490},{"name":"JUGO MANGO","qty":72,"vn":181512,"vb":216000,"costo":0,"precio":3000},{"name":"CHULETA KASSLER","qty":19,"vn":175465,"vb":208810,"costo":0,"precio":10990},{"name":"PORCION DE ARROZ+TOMATE","qty":65,"vn":163865,"vb":195000,"costo":0,"precio":3000},{"name":"LOA AMBER ALE","qty":31,"vn":156049,"vb":185690,"costo":0,"precio":5990},{"name":"Coca Cola Original","qty":69,"vn":144969,"vb":172500,"costo":0,"precio":2500},{"name":"Medallón de Pechuga envuelto en Tocino con Salsa a la Pimienta 200 gr.","qty":15,"vn":125925,"vb":149850,"costo":0,"precio":9990},{"name":"Hamburguesa Royal","qty":12,"vn":110822,"vb":131880,"costo":0,"precio":10990},{"name":"LIMON SODA","qty":57,"vn":95814,"vb":114000,"costo":0,"precio":2000},{"name":"JUGO FRUTILLA","qty":38,"vn":95798,"vb":114000,"costo":0,"precio":3000},{"name":"TXISTORRA","qty":31,"vn":90923,"vb":108190,"costo":0,"precio":3490},{"name":"PUNTA DE GANSO DE CORDERO","qty":9,"vn":90683,"vb":107910,"costo":0,"precio":11990},{"name":"ROAST BEEF","qty":9,"vn":90683,"vb":107910,"costo":0,"precio":11990},{"name":"Asado de Tira Gringo","qty":5,"vn":88195,"vb":104950,"costo":0,"precio":20990},{"name":"COPA DE VINO PM","qty":31,"vn":78151,"vb":93000,"costo":0,"precio":3000},{"name":"JUGO PIÑA","qty":31,"vn":78151,"vb":93000,"costo":0,"precio":3000},{"name":"Asado de Tira Banderita Gringa 400 gr","qty":6,"vn":75582,"vb":89940,"costo":0,"precio":14990},{"name":"Fricandela Casera","qty":9,"vn":75555,"vb":89910,"costo":0,"precio":9990},{"name":"cerveza zero","qty":29,"vn":73109,"vb":87000,"costo":0,"precio":3000},{"name":"Hamburguesa Magnánima PM","qty":8,"vn":67160,"vb":79920,"costo":0,"precio":9990},{"name":"PORCION DE ENSALADA","qty":26,"vn":65546,"vb":78000,"costo":0,"precio":3000},{"name":"HAMBURGUESA DE CORDERO","qty":7,"vn":64645,"vb":76930,"costo":0,"precio":10990},{"name":"COSTILLAR CHILENO","qty":6,"vn":60456,"vb":71940,"costo":0,"precio":11990},{"name":"Hamburguesa 1/4 de Kilo PM","qty":7,"vn":58765,"vb":69930,"costo":0,"precio":9990},{"name":"A LO POBRE","qty":35,"vn":58523,"vb":69650,"costo":0,"precio":1990},{"name":"TXISTORRA ENTERA","qty":7,"vn":52885,"vb":62930,"costo":0,"precio":8990},{"name":"MENU KIDS","qty":9,"vn":52866,"vb":62910,"costo":0,"precio":6990},{"name":"CERVEZA PM","qty":27,"vn":45385,"vb":54000,"costo":0,"precio":2000},{"name":"Malayitas al Limón","qty":9,"vn":45306,"vb":53910,"costo":0,"precio":5990},{"name":"Txorrillana","qty":5,"vn":37775,"vb":44950,"costo":0,"precio":8990},{"name":"Chuleta Kassler","qty":4,"vn":36940,"vb":43960,"costo":0,"precio":10990},{"name":"Jugo Mango","qty":14,"vn":35294,"vb":42000,"costo":0,"precio":3000},{"name":"Mineral Con Gas","qty":20,"vn":33619,"vb":40000,"costo":0,"precio":2000},{"name":"HAMBURGUESA DE CORDERO PM","qty":4,"vn":33580,"vb":39960,"costo":0,"precio":9990},{"name":"Sprite","qty":15,"vn":31515,"vb":37500,"costo":0,"precio":2500},{"name":"OSOBUCO","qty":3,"vn":30228,"vb":35970,"costo":0,"precio":11990},{"name":"Baby Ribs","qty":3,"vn":30228,"vb":35970,"costo":0,"precio":11990},{"name":"Sprite Zero","qty":14,"vn":29414,"vb":35000,"costo":0,"precio":2500},{"name":"Picada Rienda Suelta","qty":6,"vn":27678,"vb":32940,"costo":0,"precio":5490},{"name":"BEBIDA PERSONAL","qty":32,"vn":26888,"vb":32000,"costo":0,"precio":1000},{"name":"Barros Lujo PM + Bebida o Jugo","qty":3,"vn":25185,"vb":29970,"costo":0,"precio":9990},{"name":"Fanta Original","qty":11,"vn":23111,"vb":27500,"costo":0,"precio":2500},{"name":"Mineral Sin Gas","qty":13,"vn":21853,"vb":26000,"costo":0,"precio":2000},{"name":"Porción de Papas","qty":8,"vn":20168,"vb":24000,"costo":0,"precio":3000},{"name":"BRISKET PM","qty":2,"vn":16790,"vb":19980,"costo":0,"precio":9990},{"name":"Hamburguesa Royal PM","qty":2,"vn":16790,"vb":19980,"costo":0,"precio":9990},{"name":"JUGO MANZANA","qty":6,"vn":15126,"vb":18000,"costo":0,"precio":3000},{"name":"Mechada","qty":2,"vn":15109,"vb":17980,"costo":0,"precio":8990},{"name":"Fanta Zero","qty":5,"vn":10505,"vb":12500,"costo":0,"precio":2500},{"name":"MEDULA","qty":2,"vn":10068,"vb":11980,"costo":0,"precio":5990},{"name":"CERVEZA ZERO 2X1","qty":3,"vn":10059,"vb":11970,"costo":0,"precio":3990},{"name":"Medallón de Pechuga con txistorra + Ensalada Grande","qty":1,"vn":9235,"vb":10990,"costo":0,"precio":10990},{"name":"Txistorra","qty":3,"vn":8799,"vb":10470,"costo":0,"precio":3490},{"name":"A lo Pobre","qty":4,"vn":6688,"vb":7960,"costo":0,"precio":1990},{"name":"PAN","qty":8,"vn":6656,"vb":7920,"costo":0,"precio":990},{"name":"CARPACCIO","qty":1,"vn":5874,"vb":6990,"costo":0,"precio":6990},{"name":"Menú Kids","qty":1,"vn":5874,"vb":6990,"costo":0,"precio":6990},{"name":"Cerveza Sin Alcohol","qty":2,"vn":5042,"vb":6000,"costo":0,"precio":3000},{"name":"LONGANIZA PARRILLERA","qty":1,"vn":5034,"vb":5990,"costo":0,"precio":5990},{"name":"BACON EXTRA","qty":6,"vn":4992,"vb":5940,"costo":0,"precio":990},{"name":"PAPAS CON BRISKET","qty":1,"vn":4202,"vb":5000,"costo":0,"precio":5000},{"name":"TACO DE BIRRIA + CERVEZA","qty":1,"vn":4202,"vb":5000,"costo":0,"precio":5000},{"name":"SALSA EXTRA","qty":10,"vn":3277,"vb":3900,"costo":0,"precio":390},{"name":"ALFAJOR PERSONAL","qty":2,"vn":1681,"vb":2000,"costo":0,"precio":1000}];
+
+function categorizeProd(name) {
+  const n = name.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  // Aperitivo primero (antes de cervezas, para capturar TACO DE BIRRIA + CERVEZA)
+  if (/TXISTORRA|PICADA|CARPACCIO|MEDULA|CHORRILLANA|TXORRILLANA|TACO.DE|PORCION/.test(n)) return 'aperitivo';
+  // Sandwich (antes de bebidas, para capturar BARROS LUJO PM + BEBIDA O JUGO)
+  if (/BARROS.LUJO|ROAST.BEEF|BRISKET|MECHADA|LA ROYAL|ROYAL PM|LA NUEVA|NUEVA PM|MAGNANI|HAMBURGUES/.test(n)) return 'sandwich';
+  // Cervezas
+  if (/TOROBAYO|LOA\s*(PALE|AMBER|ALE|LAGER)|CERVEZA/.test(n)) return 'cervezas';
+  // Bebidas (^BEBIDA para no capturar combos que incluyen bebida en el nombre)
+  if (/COCA.COLA|PEPSI|SPRITE|FANTA|MINERAL|GINGER|JUGO\s|INCA.KOLA|LIMON.SODA|COPA.DE.VINO|MALAYITAS/.test(n)) return 'bebidas';
+  if (/^BEBIDA/.test(n)) return 'bebidas';
+  // Otros: extras, acompañamientos, pan
+  if (/A LO POBRE|BACON EXTRA|SALSA EXTRA|^PAN$/.test(n)) return 'otros';
+  // Default: platos (carnes, hamburguesas, pollo, pescado, etc.)
+  return 'platos';
+}
+
+function filteredProds(seg) {
+  if (seg === 'todos') return ALL_PRODS;
+  return ALL_PRODS.filter(p => categorizeProd(p.name) === seg);
+}
+
+function clpFmt(n) { return '$' + Math.round(n).toLocaleString('es-CL'); }
+
+let currentSeg = 'todos';
+
+function showSeg(seg) {
+  currentSeg = seg;
+  document.querySelectorAll('.seg-tab').forEach(t =>
+    t.classList.toggle('active', t.dataset.seg === seg));
+  renderProdsTable();
+  renderSegKpis();
+}
+
+function renderSegKpis() {
+  const prods   = filteredProds(currentSeg);
+  const totalVN = prods.reduce((s, p) => s + p.vn, 0);
+  const totalQty= prods.reduce((s, p) => s + p.qty, 0);
+  const pctTotal= TOTAL_VN ? (totalVN / TOTAL_VN * 100).toFixed(1) + '%' : '—';
+  const avgUnit = totalQty ? clpFmt(totalVN / totalQty) : '—';
+  const el = document.getElementById('seg-kpis');
+  el.innerHTML = [
+    mkKpi('green', '$', 'Venta Neta', clpFmt(totalVN), pctTotal + ' del total'),
+    mkKpi('blue', '#', 'Unidades vendidas', Math.round(totalQty).toLocaleString('es-CL'), prods.length + ' productos'),
+    mkKpi('teal', '⌀', 'Precio prom. / unidad', avgUnit, 'venta neta / unidad')
+  ].join('');
+}
+
+function mkKpi(color, icon, label, value, sub) {
+  return '<div class="kpi-card">' +
+    '<div class="kpi-icon ' + color + '">' + icon + '</div>' +
+    '<div class="kpi-label">' + label + '</div>' +
+    '<div class="kpi-value">' + value + '</div>' +
+    '<div class="kpi-sub">' + sub + '</div>' +
+    '</div>';
+}
+
+const HAS_COSTS = false;
+
+function renderProdsTable() {
+  const prods   = filteredProds(currentSeg);
+  const segVN   = prods.reduce((s, p) => s + p.vn, 0);
+  const maxVN   = prods[0]?.vn || 1;
+  const tbody   = document.getElementById('prod-tbody');
+  tbody.innerHTML = prods.map(function(p, i) {
+    const pct      = segVN ? (p.vn / segVN * 100).toFixed(1) : '0.0';
+    const barPct   = (p.vn / maxVN * 100).toFixed(1);
+    const rowCls   = i === 0 ? ' class="best-row"' : '';
+    const precio   = p.precio > 0 ? clpFmt(p.precio) : '—';
+    let margenCell = '—';
+    if (HAS_COSTS && p.costo > 0 && p.vn > 0) {
+      const mg    = ((p.vn - p.costo) / p.vn * 100);
+      const color = mg >= 60 ? '#16a34a' : mg >= 45 ? '#d97706' : '#dc2626';
+      margenCell  = '<span style="font-weight:600;color:' + color + '">' + mg.toFixed(1) + '%</span>';
+    }
+    return '<tr' + rowCls + '>' +
+      '<td style="color:#94a3b8;font-size:11px;text-align:right">' + (i + 1) + '</td>' +
+      '<td>' + p.name + '</td>' +
+      '<td class="num">' + p.qty.toLocaleString('es-CL') + '</td>' +
+      '<td class="num">' + clpFmt(p.vn) + '</td>' +
+      '<td class="num">' + precio + '</td>' +
+      '<td class="num">' + margenCell + '</td>' +
+      '<td class="num">' + pct + '%</td>' +
+      '<td><div class="seg-bar-track"><div class="seg-bar-fill" style="width:' + barPct + '%"></div></div></td>' +
+      '</tr>';
+  }).join('');
+  document.getElementById('prod-footer').textContent =
+    prods.length + ' productos  ·  Total: ' + clpFmt(segVN);
+}
+
+function initProductsView() {
+  currentSeg = 'todos';
+  document.querySelectorAll('.seg-tab').forEach(t =>
+    t.classList.toggle('active', t.dataset.seg === 'todos'));
+  renderProdsTable();
+  renderSegKpis();
+}
+</script>
+</body>
+</html>

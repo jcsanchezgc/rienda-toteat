@@ -1,0 +1,10 @@
+{
+  "_comment": "Umbrales de alerta para Rienda Suelta MUT. Editar con cualquier editor de texto.",
+  "ventaBrutaDiaria": { "min": 100000, "label": "Venta Bruta Diaria Mínima", "activo": true },
+  "ventaNeta30d": { "min": 3000000, "label": "Venta Neta 30 días Mínima", "activo": true },
+  "ordenes30d": { "min": 300, "label": "Órdenes 30 días Mínimas", "activo": true },
+  "ticketPromedio": { "min": 5000, "label": "Ticket Promedio Mínimo ($)", "activo": true },
+  "descuentos30d": { "max": 100000, "label": "Descuentos 30 días Máximos", "activo": true },
+  "pctDescuento": { "max": 0.05, "label": "% Descuento sobre Venta Bruta Máximo", "activo": true },
+  "pctDelivery": { "max": 0.4, "label": "% Delivery sobre Venta Neta Máximo", "activo": false }
+}
